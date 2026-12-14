@@ -19,9 +19,9 @@
         .hidden { display: none !important; }
         
         ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.1); border-radius: 4px;}
-        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.4); }
+        ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.15); border-radius: 4px;}
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.25); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(34, 211, 238, 0.6); }
 
         select option { background-color: #0f172a; color: #f8fafc; }
 
@@ -72,17 +72,17 @@
             </div>
         </header>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             
-            <!-- Painel Esquerdo -->
-            <div class="lg:col-span-4 space-y-6">
-                <div class="bg-white/5 backdrop-blur-md rounded-2xl shadow-2xl border border-white/10 p-6 flex flex-col h-full">
+            <!-- Painel Esquerdo (Altura fixa no desktop para alinhar com os resultados) -->
+            <div class="lg:col-span-4">
+                <div class="bg-white/5 backdrop-blur-md rounded-2xl shadow-2xl border border-white/10 p-6 flex flex-col lg:h-[620px]">
                     <h2 class="text-sm font-bold tracking-widest uppercase flex items-center gap-2 mb-6 text-slate-300">
                         <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
                         Configuração
                     </h2>
                     
-                    <div class="space-y-5 flex-1 flex flex-col">
+                    <div class="space-y-5 flex-1 flex flex-col min-h-0">
                         <div>
                             <label class="block text-sm font-medium text-slate-300 mb-2 tracking-wide">Regra do Cliente</label>
                             <div class="relative">
@@ -98,7 +98,7 @@
                             </div>
                         </div>
 
-                        <div class="flex-1 flex flex-col pt-2">
+                        <div class="flex-1 flex flex-col pt-2 min-h-0">
                             <div class="flex justify-between items-end mb-2">
                                 <label class="block text-sm font-medium text-slate-300 tracking-wide">Data Input Stream</label>
                                 <span class="text-cyan-100 bg-cyan-500/20 border border-cyan-500/30 px-2.5 py-0.5 rounded-full text-xs font-bold tracking-wider" id="linesCount">
@@ -108,7 +108,7 @@
                             <textarea 
                                 id="inputText"
                                 placeholder="Insira, cole ou dite os números aqui..."
-                                class="w-full flex-1 min-h-[250px] border border-white/10 rounded-xl p-4 bg-black/20 text-slate-100 focus:bg-black/40 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none font-mono text-sm resize-none transition-all placeholder-slate-600 shadow-inner"
+                                class="w-full flex-1 h-64 lg:h-auto overflow-y-auto border border-white/10 rounded-xl p-4 bg-black/20 text-slate-100 focus:bg-black/40 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none font-mono text-sm resize-none transition-all placeholder-slate-600 shadow-inner"
                             ></textarea>
                         </div>
 
@@ -125,11 +125,11 @@
                 </div>
             </div>
 
-            <!-- Painel Direito: Resultados -->
+            <!-- Painel Direito: Resultados (Altura fixa com barra de rolagem interna na tabela) -->
             <div class="lg:col-span-8">
-                <div class="bg-white/5 backdrop-blur-md rounded-2xl shadow-2xl border border-white/10 p-0 overflow-hidden flex flex-col h-full min-h-[500px]">
+                <div class="bg-white/5 backdrop-blur-md rounded-2xl shadow-2xl border border-white/10 p-0 overflow-hidden flex flex-col h-[550px] lg:h-[620px]">
                     
-                    <div class="p-6 border-b border-white/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-black/10">
+                    <div class="p-6 border-b border-white/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-black/10 shrink-0">
                         <h2 class="text-sm font-bold tracking-widest uppercase flex items-center gap-2 text-slate-300">
                             <span class="w-2 h-2 rounded-full bg-blue-500"></span>
                             Resultados
@@ -151,7 +151,8 @@
                         </div>
                     </div>
 
-                    <div id="tableContainer" class="overflow-auto flex-1 p-0 relative max-h-[600px] lg:max-h-none">
+                    <!-- Área com rolagem interna travada -->
+                    <div id="tableContainer" class="overflow-auto flex-1 min-h-0 p-0 relative">
                         <div id="emptyState" class="absolute inset-0 flex flex-col items-center justify-center text-slate-500 p-6 text-center">
                             <div class="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="opacity-60"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h2"/><path d="M8 17h2"/><path d="M14 13h2"/><path d="M14 17h2"/></svg>
@@ -161,7 +162,7 @@
                         </div>
 
                         <table id="resultsTable" class="w-full text-left border-collapse text-sm hidden relative">
-                            <thead class="sticky top-0 z-10 bg-slate-900/90 backdrop-blur-md shadow-sm border-b border-white/10">
+                            <thead class="sticky top-0 z-10 bg-slate-900/95 backdrop-blur-md shadow-sm border-b border-white/10">
                                 <tr class="text-slate-300 text-xs tracking-widest uppercase font-semibold">
                                     <th class="py-4 px-5">Lido</th>
                                     <th class="py-4 px-5">Hexadecimal</th>
@@ -178,7 +179,7 @@
                         </table>
                     </div>
                     
-                    <div id="resultsFooter" class="bg-black/20 p-4 text-xs text-slate-400 flex justify-between items-center border-t border-white/10 hidden relative z-20 font-medium tracking-wide">
+                    <div id="resultsFooter" class="bg-black/20 p-4 text-xs text-slate-400 flex justify-between items-center border-t border-white/10 hidden relative z-20 font-medium tracking-wide shrink-0">
                         <span class="flex items-center gap-2">
                             <span class="relative flex h-2 w-2">
                               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -274,6 +275,9 @@
         const copyText = document.getElementById('copyText');
         const exportBtn = document.getElementById('exportBtn');
 
+        const iconCopy = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
+        const iconCheck = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`;
+
         let currentResults = [];
         let previousLines = 0;
 
@@ -341,7 +345,9 @@
         }
 
         ruleSelect.addEventListener('change', (e) => {
-            ruleDescription.textContent = conversionRules[e.target.value].description;
+            if (ruleDescription) {
+                ruleDescription.textContent = conversionRules[e.target.value].description;
+            }
             performConversion();
         });
 
@@ -417,7 +423,6 @@
         const voiceAlertBox = document.getElementById('voiceAlertBox');
         const digitCounter = document.getElementById('digitCounter');
 
-        // Esta variável guarda definitivamente todos os números lidos. NUNCA se apaga sozinha.
         let globalAccumulated = "";
         let isRecording = false;
         
@@ -447,7 +452,6 @@
                 let currentSessionFinal = '';
                 let currentInterim = '';
 
-                // O Segredo 1: Varremos TODO o histórico da frase atual começando do zero
                 for (let i = 0; i < event.results.length; ++i) {
                     if (event.results[i].isFinal) {
                         currentSessionFinal += event.results[i][0].transcript + ' ';
@@ -456,17 +460,14 @@
                     }
                 }
 
-                // Processa a frase inteira da sessão atual
                 let sessionAccumulated = processTranscript(currentSessionFinal);
                 let interimDigits = processTranscript(currentInterim);
                 
-                // Soma a Memória Global (antiga) com a Sessão Atual (nova) + o que está a ser dito
                 let totalText = globalAccumulated + sessionAccumulated + interimDigits;
 
-                // O Segredo 2: Lógica de Transbordo (Spillover)
                 if (totalText.length >= 20) {
                     let finalICCID = totalText.substring(0, 20);
-                    let excesso = totalText.substring(20); // Guarda os números extra!
+                    let excesso = totalText.substring(20);
                     
                     if(ruleSelect.value !== 'none') {
                         ruleSelect.value = 'none';
@@ -482,10 +483,8 @@
                     digitCounter.innerHTML = `<span class="text-green-400">20 / 20</span>`;
                     voiceStatus.innerHTML = `<span class="text-cyan-400 font-bold animate-pulse">Pode ditar o próximo chip!</span>`;
                     
-                    // A Memória Global herda o que sobrou (ex: ditou 23, guarda os 3)
                     globalAccumulated = excesso;
                     
-                    // Parar e reiniciar a gravação para limpar a Sessão Atual do navegador
                     recognition.stop();
                     setTimeout(() => {
                         if(isRecording) {
@@ -525,13 +524,6 @@
             };
 
             recognition.onend = () => {
-                // Quando o navegador faz pausa sozinho, nós guardamos o que ele já ouviu na Memória Global
-                // Isto evita perdas de memória!
-                let currentSessionFinal = '';
-                try {
-                    // Tenta recolher os últimos dados finais se existirem (fallback de segurança)
-                } catch(e){}
-                
                 if (isRecording) {
                     try { recognition.start(); } catch(e){}
                 }
@@ -599,7 +591,6 @@
             voiceInterimText.textContent = "";
             digitCounter.textContent = "0 / 20";
             
-            // Força a paragem e recomeço para limpar o buffer do navegador
             if(isRecording) {
                 recognition.stop();
                 setTimeout(() => { try { recognition.start(); } catch(e){} }, 300);
@@ -630,7 +621,6 @@
                 alert("Nenhum número detetado para forçar a inserção.");
             }
         });
-
 
         // ================= EXPORTAÇÕES =================
 
